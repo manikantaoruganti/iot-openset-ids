@@ -1,0 +1,66 @@
+name: iot-sentinel-ai
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    container_name: iot-sentinel-backend
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/sentinel.db
+      - MODEL_ARTIFACTS_DIR=storage/ml_models
+      - DATA_DIR=/app/dataset_source
+      - MOCK_INFERENCE_MODE=False
+      - REJECT_THRESHOLD=${REJECT_THRESHOLD:-0.85}
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+    volumes:
+      - sqlite_data:/app/data
+      - ../storage/ml_models:/app/storage/ml_models:ro
+      - ../data:/app/dataset_source:ro
+      - uploads_data:/app/storage/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.frontend
+    container_name: iot-sentinel-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    environment:
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:8000}
+      - VITE_DEMO_MODE=false
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    container_name: iot-sentinel-proxy
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+
+volumes:
+  sqlite_data:
+    name: iot_sentinel_db_data
+  uploads_data:
+    name: iot_sentinel_uploads

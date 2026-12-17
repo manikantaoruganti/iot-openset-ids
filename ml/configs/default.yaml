@@ -1,0 +1,36 @@
+dataset:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  target_column: "label"
+  group_column: "session_id" # Optional group column (e.g., capture session / source file)
+  sample_size: null          # Set integer (e.g. 50000) for CPU local development
+  chunk_size: 100000
+  random_seed: 42
+  
+  # Columns to explicitly drop from feature matrix (IDs, IP addresses, timestamps)
+  drop_columns:
+    - "id"
+    - "flow_id"
+    - "src_ip"
+    - "dst_ip"
+    - "src_port"
+    - "dst_port"
+    - "timestamp"
+    - "date"
+
+preprocessing:
+  handle_missing: "median"  # 'median', 'mean', 'zero', 'drop'
+  handle_infinite: "replace_nan" # 'replace_nan', 'drop'
+  deduplicate: false        # Documented deduplication policy
+  scaling_method: "standard" # 'standard', 'robust', 'minmax'
+  
+experimental_split:
+  test_size: 0.2
+  val_size: 0.1
+  # Held-out attack categories excluded from classifier training to act as unknown zero-days
+  held_out_attacks:
+    - "DDoS-ICMP_Flood"
+    - "Mirai-greeth_flood"
+    - "VulnerabilityScan"
+  normal_label: "BenignTraffic"

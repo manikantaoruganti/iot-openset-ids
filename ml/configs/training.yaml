@@ -1,0 +1,35 @@
+seed: 42
+device: "cpu"
+
+mlp:
+  hidden_dims: [128, 64, 32]
+  activation: "relu"
+  dropout: 0.2
+  use_batch_norm: true
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+  epochs: 20
+  early_stopping_patience: 5
+
+autoencoder:
+  hidden_dims: [64, 32]
+  latent_dim: 16
+  learning_rate: 0.001
+  batch_size: 256
+  epochs: 25
+  early_stopping_patience: 5
+  train_on_normal_only: true
+
+baseline:
+  model_type: "random_forest"
+  n_estimators: 100
+  max_depth: 15
+  random_state: 42
+
+rejection:
+  # Score components for unknown rejection
+  confidence_threshold_percentile: 5.0 # Max prob threshold set at lower 5th percentile of validation known samples
+  reconstruction_error_percentile: 95.0 # Reconstruction error threshold set at upper 95th percentile of normal validation
+  use_confidence_rejection: true
+  use_autoencoder_rejection: true

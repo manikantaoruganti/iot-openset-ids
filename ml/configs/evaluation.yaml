@@ -1,0 +1,6 @@
+evaluation:
+  metrics_output_path: "experiments/metrics"
+  figures_output_path: "experiments/figures"
+  figure_dpi: 300
+  save_confusion_matrix: true
+  report_format: "json"

@@ -1,0 +1,6 @@
+{
+  "confidence_threshold": 0.5135318875312805,
+  "reconstruction_threshold": 2.953054380416872,
+  "use_confidence_rejection": true,
+  "use_autoencoder_rejection": true
+}

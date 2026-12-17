@@ -1,0 +1,30 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual Environment
+.venv/
+env/
+venv/
+
+# Data files (keep gitkeeps)
+data/raw/*.csv
+data/interim/*.parquet
+data/interim/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+!data/**/.gitkeep
+
+# Artifacts & Checkpoints
+artifacts/checkpoints/*.pt
+artifacts/preprocessors/*.joblib
+artifacts/metadata/*.json
+!artifacts/**/.gitkeep
+
+# Experiment logs & figures
+experiments/metrics/*.json
+experiments/figures/*.png
+experiments/logs/*.log
+!experiments/**/.gitkeep

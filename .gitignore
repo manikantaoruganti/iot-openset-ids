@@ -1,0 +1,52 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ==============================
+# Environment secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Node.js
+# ==============================
+node_modules/
+dist/
+build/
+
+# ==============================
+# IDE and OS
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+*.bak
+
+# ==============================
+# Coverage
+# ==============================
+.coverage
+htmlcov/
+
+# ==============================
+# IMPORTANT:
+# Keep ML models, datasets, and artifacts
+# tracked unless they contain sensitive data.
+# ==============================
